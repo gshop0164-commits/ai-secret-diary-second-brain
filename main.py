@@ -14,6 +14,12 @@ LINE = (
     "the passwords he will not write down and the promises he will not keep."
 )
 
+# The gate requires 1-280 UTF-8 characters, one sentence, not only
+# whitespace: refuse to write anything that would fail it, so a bad
+# line is caught here instead of in front of the judge.
+assert 1 <= len(LINE) <= 280, "diary line must be 1-280 characters"
+assert LINE.strip() == LINE and LINE.count(".") == 1, "one sentence only"
+
 
 def main() -> None:
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
